@@ -1,9 +1,9 @@
 #include <stdio.h>
 #include "prints.h"
 #include "disk.h"
-const char *table_head = "NAME\t\tSIZE\t\tTYPE\t\tMOUNTPOINT";
-const char *err_diskname = "%s is not a vaild disk name!\n";
-const char *err_perm = "Permssion denied\n";
+const char *table_head = "NAME\t\tSIZE\t\tTYPE\t\tMOUNTPOINTS";
+const char *err_diskname = "%s is not a valid disk name!\n";
+const char *err_perm = "Permission denied\n";
 const char *err_lazy = "Something went wrong\n";
 
 /*It's ok here to not return a pointer because sizeof(struct size_unit) is small */
