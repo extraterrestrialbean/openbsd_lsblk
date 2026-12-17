@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 #include "prints.h"
 #include "disk.h"
 const char *table_head = "NAME\t\tSIZE\t\tTYPE\t\tMOUNTPOINTS";
@@ -25,7 +26,7 @@ struct size_unit convert_size (size_t size) {
 	return su;
 }
 
-void print_partition(const struct disklabel *dp, unsigned char pn, const struct statfs *mntbuf, long mntsize, const struct swapent *swapbuf, int swapsize, char *dname) {
+void print_partition(const struct disklabel *dp, unsigned char pn, const struct statfs *mntbuf, long mntsize, const struct swapent *swapbuf, int swapsize, char *dname, unsigned char total_partitions) {
 	unsigned char part_letter = 'a' + pn;
 	unsigned long size = DL_GETPSIZE(&dp->d_partitions[pn]);
 	if (size && part_letter != 'c') {
@@ -34,11 +35,22 @@ void print_partition(const struct disklabel *dp, unsigned char pn, const struct 
 		struct size_unit su = convert_size(size);
 		const char *mntp = get_mount_point(dp, mntbuf, mntsize, swapbuf,
 				swapsize);
+        char tree_branch[20];
+        char end_branch[] = "└─";
+        char middle_branch[] = "├─";
+        if (pn < total_partitions + 1) {
+            strcpy(tree_branch, middle_branch);
+            //printf ("%u %u", pn, total_partitions);
+        } else {
+            strcpy(tree_branch, end_branch);
+            //printf ("hey");
+        }
+
 		if (!mntp) {
-			printf ("|-%s%c\t\t%.1f%c\t\tpart\n", dname, part_letter,
+			printf ("%s%s%c\t\t%.1f%c\t\tpart\n", tree_branch, dname, part_letter,
 					su.size, su.unit);
 		} else {
-			printf ("|-%s%c\t\t%.1f%c\t\tpart\t\t%s\n", dname,
+			printf ("%s%s%c\t\t%.1f%c\t\tpart\t\t%s\n", tree_branch, dname,
 					part_letter, su.size, su.unit, mntp);
 		}
 	}
@@ -58,7 +70,7 @@ void print_disk(const struct statfs *mntbuf, size_t mntsize, const struct swapen
 		printf ("%s\t\t%.1f%c\t\tdisk\n", dname, su.size, su.unit);
 		for (unsigned char i = 0; i < dl.d_npartitions; ++i) {
 			print_partition(&dl, i, mntbuf, mntsize, swapbuf,
-					swapsize, dname);
+					swapsize, dname, dl.d_npartitions);
 		}
 		free (dname);
 }

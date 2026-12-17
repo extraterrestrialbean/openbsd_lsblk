@@ -18,7 +18,7 @@ extern const char *err_lazy;
 //convert a size to it's best looking unit
 struct size_unit convert_size (size_t size);
 //prints the info found in args according table_head with a |- before NAME
-void print_partition(const struct disklabel *dp, unsigned char i, const struct statfs *mntbuf, long mntsize, const struct swapent *swapbuf, int swapsize, char *dname);
+void print_partition(const struct disklabel *dp, unsigned char i, const struct statfs *mntbuf, long mntsize, const struct swapent *swapbuf, int swapsize, char *dname, unsigned char total_partitions);
 //prints the info found in args according table_head
 void print_disk(const struct statfs *mntbuf, size_t mntsize, const struct swapent *swapbuf, int swapsize, uint8_t diskn);
 #endif
