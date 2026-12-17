@@ -38,7 +38,7 @@ void print_partition(const struct disklabel *dp, unsigned char pn, const struct 
         char tree_branch[8];
         char end_branch[] = "└─";
         char middle_branch[] = "├─";
-        if (pn < total_partitions + 1) {
+        if (pn < total_partitions) {
             strcpy(tree_branch, middle_branch);
         } else {
             strcpy(tree_branch, end_branch);
