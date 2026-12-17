@@ -35,7 +35,7 @@ void print_partition(const struct disklabel *dp, unsigned char pn, const struct 
 		struct size_unit su = convert_size(size);
 		const char *mntp = get_mount_point(dp, mntbuf, mntsize, swapbuf,
 				swapsize);
-        char tree_branch[20];
+        char tree_branch[8];
         char end_branch[] = "└─";
         char middle_branch[] = "├─";
         if (pn < total_partitions + 1) {
