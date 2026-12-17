@@ -2,7 +2,7 @@
 Many ex-linux users (new OpenBSD users) complain about the lack of an lsblk like command (even though diskname + swapctl + df can do what lsblk does) I happen to
 like lsblk so I decided to write a version of it for OpenBSD.
 
-## Diffrences from linux's lsblk
+## Differences from linux's lsblk
 1) It doesn't list major and minor numbers (because I never really used them)
 2) It needs su or setuid (becuase disklabel is the only lib I found and it needs su)
 3) It uses ascii chars only
